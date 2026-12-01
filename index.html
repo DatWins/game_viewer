@@ -178,6 +178,7 @@ main p b a.mv,main p b{color:var(--main);font-weight:700}
     <div class="h">Games</div>
     <a class="on" data-g="0" onclick="loadGame(0)">Morphy – Duke Karl / Count Isouard</a>
     <a data-g="1" onclick="loadGame(1)">Anderssen – Dufresne (The Evergreen Game)</a>
+    <a data-g="2" onclick="loadGame(2)">Sindarov - Gukesh (Game 5)</a>
     <a data-g="2" onclick="loadGame(2)">Gukesh D – Sindarov (Game 6)</a>
   </nav>
   <main id="content">
@@ -1964,6 +1965,14 @@ const GAMES = [
     eco: 'C52', opening: 'Evans Gambit',
     result: '1-0',
     pgn: '1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24.Bxe7# 1-0'
+  },
+  {
+    white: 'Sindarov, Javokhir',
+    black: 'Gukesh D',
+    event: 'GAME 5 - FIDE World Chess Championship', date: '2026.11.10',
+    eco: 'A05', opening: 'King's Indian Attack',
+    result: '1-0',
+    pgn: ' 1. Nf3 d5 2. g3 Nf6 3. Bg2 c5 4. O-O g6 5. d3 Bg7 6. Nbd2 O-O 7. e4 Nc6 8. c3 dxe4 9. dxe4 Qc7 10. Qe2 Rd8 11. Nc4 b5 12. Bf4 Qb7 13. e5 Nd5 14. Ne3 Be6 15. Rfd1 Nxf4 16. gxf4 Bh6 17. Ng5 Bxg5 18. fxg5 Qb6 19. h4 c4 20. Nd5 Bxd5 21. Bxd5 e6 22. Bg2 Qc5 23. h5 Rac8 24. Bxc6 Qxc6 25. h6 Kf8 26. Kh2 Ke8 27. Qe3 a6 28. Kg3 Rd5 29. Rxd5 Qxd5 30. a4 Rd8 31. f3 Qd2 32. Qxd2 Rxd2 33. axb5 axb5 34. Ra8+ Ke7 35. Rh8 Rd8 36. Rxh7 Rb8 37. f4 Rd8 38. Rg7 Kf8 39. f5 gxf5 40. g6 fxg6 41. Rxg6 Kf7 42. Rf6+ Kg8 43. Rxe6 Rd2 44. Re7 Rxb2 45. e6 Re2 46. Rg7+ Kh8 47. e7 1-0 '
   },
   {
     white: 'Gukesh D',
