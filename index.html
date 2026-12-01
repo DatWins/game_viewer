@@ -2042,13 +2042,15 @@ function boardHTML(fen, lastFrom, lastTo) {
   return html;
 }
 
-function miniBoardHTML(fen) {
+function miniBoardHTML(fen, flip) {
   const board = fenToBoard(fen);
   let html = '';
   for (let r = 0; r < 8; r++) {
     for (let f = 0; f < 8; f++) {
-      const isLight = (r + f) % 2 === 0;
-      const piece = board[r][f];
+      const rr = flip ? 7 - r : r;
+      const ff = flip ? 7 - f : f;
+      const isLight = (rr + ff) % 2 === 0;
+      const piece = board[rr][ff];
       const pcHTML = piece ? '<div class="pc ' + PIECE_MAP[piece] + '"></div>' : '';
       html += '<div class="sq ' + (isLight ? 'l' : 'd') + '">' + pcHTML + '</div>';
     }
@@ -2126,7 +2128,7 @@ function renderGame(g) {
     const pos = positions[i];
     const label = i === 0 ? 'Start' : moveLabel(i, pos.san);
     html += '<div class="tree-cell' + (i === 0 ? ' on' : '') + '" data-ply="' + i + '" onclick="goTo(' + i + ')">';
-    html += '<div class="mini-bd">' + miniBoardHTML(pos.fen) + '</div>';
+    html += '<div class="mini-bd">' + miniBoardHTML(pos.fen, flipped) + '</div>';
     html += '<div class="label">' + label + '</div>';
     html += '</div>';
   }
@@ -2150,7 +2152,7 @@ function rebuildTree() {
     var pos = positions[i];
     var label = i === 0 ? 'Start' : moveLabel(i, pos.san);
     html += '<div class="tree-cell' + (i === curPly ? ' on' : '') + '" data-ply="' + i + '" onclick="goTo(' + i + ')">';
-    html += '<div class="mini-bd">' + miniBoardHTML(pos.fen) + '</div>';
+    html += '<div class="mini-bd">' + miniBoardHTML(pos.fen, flipped) + '</div>';
     html += '<div class="label">' + label + '</div>';
     html += '</div>';
   }
@@ -2188,7 +2190,7 @@ document.getElementById('bTog').onclick = function() {
 /* ── Load a game by index ── */
 function loadGame(idx) {
   curGameIdx = idx;
-  flipped = false;
+  flipped = GAMES[idx].result === '0-1';
   updateCoords();
   renderGame(GAMES[idx]);
   goTo(0);
